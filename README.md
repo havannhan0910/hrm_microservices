@@ -17,7 +17,7 @@ Spring Boot 3 + Spring Cloud (Eureka, Gateway, OpenFeign, Resilience4j) · React
 ## Chạy bằng Docker
 
 ```bash
-mvn clean package -DskipTests     # build 6 file jar
+./mvnw clean package -DskipTests     # build 6 file jar
 docker compose up --build         # MySQL + 6 service + frontend
 ```
 
@@ -67,7 +67,7 @@ Mở http://localhost:3000 · Eureka dashboard: http://localhost:8761
 ## Kiểm thử
 
 ```bash
-mvn test        # JUnit 5 + Mockito + H2
+./mvnw test        # JUnit 5 + Mockito + H2
 ```
 
 Ghi chú: tham số bảo hiểm và giảm trừ thuế TNCN nằm trong `payroll-service/src/main/resources/application.yml`
