@@ -5,7 +5,7 @@ Spring Boot 3 + Spring Cloud (Eureka, Gateway, OpenFeign, Resilience4j) · React
 ## Kiến trúc
 
 | Thành phần | Cổng | CSDL | Chức năng |
-|---|---|---|---|
+|---|------|---|---|
 | discovery-server | 8761 | – | Eureka Service Registry |
 | api-gateway | 8080 | – | Điểm vào duy nhất, xác thực JWT, định tuyến |
 | auth-service | 8081 | hrm_auth | Đăng nhập, phát JWT, quản lý tài khoản |
