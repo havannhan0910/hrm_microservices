@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=MySQL
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+jwt:
+  secret: test-secret-key-test-secret-key-0123456789
+eureka:
+  client:
+    enabled: false

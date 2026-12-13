@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**, /api/users/**
+        - id: employee-service
+          uri: lb://employee-service
+          predicates:
+            - Path=/api/employees/**, /api/departments/**, /api/positions/**
+        - id: attendance-service
+          uri: lb://attendance-service
+          predicates:
+            - Path=/api/attendances/**, /api/leaves/**
+        - id: payroll-service
+          uri: lb://payroll-service
+          predicates:
+            - Path=/api/payroll/**
+
+jwt:
+  secret: ${JWT_SECRET:hrm-super-secret-key-change-me-0123456789abcdef}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
