@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
@@ -16,9 +17,15 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
     boolean existsByEmail(String email);
 
+    Optional<Employee> findByCode(String code);
+
     long countByStatus(EmployeeStatus status);
 
     long countByDepartmentId(Long departmentId);
+
+    long countByPositionId(Long positionId);
+
+    List<Employee> findByPositionId(Long positionId);
 
     List<Employee> findByStatus(EmployeeStatus status);
 

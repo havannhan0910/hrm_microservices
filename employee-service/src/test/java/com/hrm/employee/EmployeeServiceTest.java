@@ -2,14 +2,19 @@ package com.hrm.employee;
 
 import com.hrm.employee.dto.EmployeeRequest;
 import com.hrm.employee.dto.EmployeeResponse;
+import com.hrm.employee.dto.PositionDto;
 import com.hrm.employee.entity.ContractType;
 import com.hrm.employee.exception.ApiException;
+import com.hrm.employee.service.DepartmentService;
 import com.hrm.employee.service.EmployeeService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -19,6 +24,9 @@ class EmployeeServiceTest {
 
     @Autowired
     EmployeeService service;
+
+    @Autowired
+    DepartmentService departmentService;
 
     private EmployeeRequest req(String code) {
         return new EmployeeRequest(code, "Test User", code.toLowerCase() + "@test.vn", "0911111111", "Nam",
@@ -58,5 +66,23 @@ class EmployeeServiceTest {
                 null, null, null, new BigDecimal("10000000"), ContractType.FULL_TIME, null, 1L, 1L));
         assertThat(first.code()).isEqualTo("NV005");
         assertThat(second.code()).isEqualTo("NV006");
+    }
+
+    @Test
+    void positionsMatchStandardHierarchy() {
+        List<String> names = departmentService.findPositions().stream()
+                .map(PositionDto::name)
+                .toList();
+        assertThat(names).containsExactly("Nhân viên", "Chuyên viên", "Quản lý", "Lãnh đạo");
+    }
+
+    @Test
+    void demoEmployeesHaveUpdatedPositions() {
+        Map<String, String> byCode = service.search("NV00", null, 0, 10).content().stream()
+                .collect(Collectors.toMap(EmployeeResponse::code, EmployeeResponse::positionName));
+        assertThat(byCode).containsEntry("NV001", "Chuyên viên");
+        assertThat(byCode).containsEntry("NV002", "Quản lý");
+        assertThat(byCode).containsEntry("NV003", "Nhân viên");
+        assertThat(byCode).containsEntry("NV004", "Nhân viên");
     }
 }

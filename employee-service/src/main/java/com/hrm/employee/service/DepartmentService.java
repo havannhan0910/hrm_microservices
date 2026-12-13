@@ -8,6 +8,7 @@ import com.hrm.employee.exception.ApiException;
 import com.hrm.employee.repository.DepartmentRepository;
 import com.hrm.employee.repository.EmployeeRepository;
 import com.hrm.employee.repository.PositionRepository;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -60,7 +61,7 @@ public class DepartmentService {
 
     @Transactional(readOnly = true)
     public List<PositionDto> findPositions() {
-        return positionRepo.findAll().stream()
+        return positionRepo.findAll(Sort.by(Sort.Order.asc("allowance"), Sort.Order.asc("id"))).stream()
                 .map(p -> new PositionDto(p.getId(), p.getName(), p.getAllowance())).toList();
     }
 
