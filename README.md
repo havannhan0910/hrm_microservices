@@ -72,3 +72,18 @@ Mở http://localhost:3000 · Eureka dashboard: http://localhost:8761
 
 Ghi chú: tham số bảo hiểm và giảm trừ thuế TNCN nằm trong `payroll-service/src/main/resources/application.yml`
 (`payroll.insurance-rate`, `payroll.personal-deduction`), cập nhật theo quy định hiện hành khi triển khai thực tế.
+
+## Nhật ký thay đổi (Changelog)
+
+### 2026-12-10 – 2026-12-13
+
+**Frontend**
+- Tự động tính lương khi quản lý (`ADMIN`/`HR`) mở tab **Bảng lương** hoặc đổi kỳ tháng/năm.
+- Ẩn ô nhập mã nhân viên khi thêm mới (không truyền `code` lên API) và đặt `readOnly` khi sửa.
+- Đổi ô nhập mã nhân viên ở form **Tạo đơn nghỉ phép** thành combobox chọn bản thân/nhân viên; mặc định `Từ ngày` và `Đến ngày` là ngày hiện tại; hiển thị `Mã NV - Họ tên` ở bảng Chấm công và Nghỉ phép.
+- Thêm tính năng thu gọn/mở rộng menu sidebar (collapsed) kèm icon SVG, tooltip và lưu trạng thái vào `localStorage`.
+
+**Backend (`employee-service`, `attendance-service`)**
+- `employee-service`: Tự động sinh mã nhân viên định dạng `NVxxx` khi tạo mới không truyền `code`.
+- `employee-service`: Chuẩn hóa danh mục chức vụ thành 4 cấp bậc (**Nhân viên**, **Chuyên viên**, **Quản lý**, **Lãnh đạo**) sắp xếp theo phụ cấp, cập nhật chức vụ nhân sự demo (`NV001`–`NV004`) và tự động đồng bộ trên CSDL hiện có.
+- `attendance-service`: Bổ sung `DataInitializer` tạo dữ liệu chấm công mẫu cho tháng hiện tại (trừ hôm nay) và tháng trước.
